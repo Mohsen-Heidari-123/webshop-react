@@ -1,0 +1,134 @@
+/* Nollställer webbläsarens egna avstånd, så allt beter sig likadant */
+* {
+  box-sizing: border-box;  /* padding räknas in i storleken */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #0f172a;   /* mörkblå bakgrund */
+  color: #e5e7eb;              /* ljus text */
+}
+
+/* Toppen av sidan */
+.header {
+  display: flex;                    /* rubrik och knapp på samma rad */
+  justify-content: space-between;   /* rubrik vänster, knapp höger */
+  align-items: center;              /* centrerar lodrätt */
+  padding: 16px 24px;
+  background-color: #1f2937;
+  color: white;
+}
+
+.cart-button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;      /* rundade hörn */
+  background: #f59e0b;     /* orange */
+  cursor: pointer;         /* musen blir en hand */
+  font-weight: bold;
+}
+
+/* Huvuddelen av sidan */
+.container {
+  max-width: 1000px;   /* aldrig bredare än 1000px */
+  margin: 24px auto;   /* auto på sidorna = centrerar */
+  padding: 0 16px;
+}
+
+.search {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 24px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+/* Rutnät för produktkorten */
+.products {
+  display: grid;
+  /* så många kolumner som får plats, varje minst 220px bred */
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;   /* avstånd mellan korten */
+}
+
+.card {
+  background: white;
+  color: #222;           /* mörk text på vit bakgrund */
+  border-radius: 10px;
+  overflow: hidden;      /* bilden följer de rundade hörnen */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);   /* mjuk skugga */
+  padding-bottom: 16px;
+  text-align: center;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;     /* beskär bilden så alla blir lika stora */
+  display: block;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin: 12px 0 4px;
+}
+
+.price {
+  color: #059669;        /* grön */
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.add-button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  background: #1f2937;
+  color: white;
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #374151;   /* ljusare när musen är över */
+}
+
+/* Varukorgen */
+.cart {
+  margin-top: 32px;
+  padding: 20px;
+  background: white;
+  color: #222;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cart h2 {
+  margin-bottom: 12px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;   /* tunn linje under varje rad */
+}
+
+.remove-button {
+  padding: 4px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #dc2626;   /* röd */
+  color: white;
+  cursor: pointer;
+}
+
+.cart-total {
+  margin-top: 16px;
+  font-weight: bold;
+  font-size: 18px;
+}
